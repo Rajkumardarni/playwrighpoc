@@ -1,0 +1,10 @@
+{
+  "productName": "Nexus 6",
+  "name": "Raj",
+  "country": "India",
+  "city": "Mancherial",
+  "cardNumber": "1234567890",
+  "month": "08",
+  "year": "2025",
+  "expectedMessage": "Thank you for your purchase!"
+}
