@@ -1,0 +1,35 @@
+[
+
+  {
+    "id":1,
+    "username": "pavanol",
+    "password": "test@123",
+    "expected": "Dashboard"
+  },
+
+  {
+    "id":2,
+    "username": "pavanol1",
+    "password":  "test@123",
+    "expected": "User does not exist."
+
+   },
+    
+
+  {
+     "id":3,
+    "username": "pavanol",
+    "password": "test@1234",
+    "expected": "Wrong password."
+
+  },
+
+   {
+    "id":4,
+    "username": "raj",
+    "password": "raj",
+    "expected": "User does not exist."
+  }
+
+
+]

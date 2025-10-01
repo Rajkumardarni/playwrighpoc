@@ -1,0 +1,10 @@
+{
+  "url": "https://www.demoblaze.com",
+  "loginData": [
+    {
+      "username": "pavanol",
+      "password": "test@123",
+      "expected": "Dashboard"
+    }
+  ]
+}

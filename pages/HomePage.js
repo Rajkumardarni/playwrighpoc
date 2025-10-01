@@ -8,7 +8,7 @@ export class HomePage {
 
   async addProductToCart(productName) {
     const productList = await this.page.$$(this.productList);
-
+    console.log("Total Products: " + productList.length);
     for (const product of productList) {
       if (productName === (await product.textContent())) {
         await product.click();

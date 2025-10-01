@@ -15,6 +15,7 @@ export class PaymentPage {
     this.okButton = "//button[text()='OK']";
     this.confirmationDialog =
       "//div[@class='sweet-alert  showSweetAlert visible']";
+    this.logoutButton = "//a[@id='logout2']";
   }
 
   async confirmOrder() {
@@ -30,6 +31,7 @@ export class PaymentPage {
     await this.page.locator(this.creditcardTextBox).fill(creditcard);
     await this.page.locator(this.monthTextBox).fill(month);
     await this.page.locator(this.yearTextBox).fill(year);
+    this.getPaymentDetails();
     await this.page.locator(this.purchase).click();
   }
 
@@ -45,5 +47,9 @@ export class PaymentPage {
     await this.page.locator(this.okButton).click();
 
     return purchaseText;
+  }
+
+  async logout() {
+    await this.page.locator(this.logoutButton).click();
   }
 }

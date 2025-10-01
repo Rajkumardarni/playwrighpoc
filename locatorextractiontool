@@ -1,0 +1,86 @@
+/**
+ * MCP-Safe Locator Extractor
+ * ✅ No alerts, no modals, logs results in console only.
+ */
+
+(function () {
+  document.addEventListener(
+    "click",
+    function handler(event) {
+      event.preventDefault();
+      event.stopPropagation();
+
+      const element = event.target;
+
+      // Function to generate stable XPath
+      function getXPath(el) {
+        if (el.id) {
+          return `//*[@id="${el.id}"]`;
+        }
+        if (el === document.body) {
+          return "/html/body";
+        }
+        let ix = 0;
+        const siblings = el.parentNode ? el.parentNode.childNodes : [];
+        for (let i = 0; i < siblings.length; i++) {
+          const sibling = siblings[i];
+          if (sibling.nodeType === 1 && sibling.tagName === el.tagName) {
+            ix++;
+          }
+          if (sibling === el) {
+            return (
+              getXPath(el.parentNode) +
+              "/" +
+              el.tagName.toLowerCase() +
+              "[" +
+              ix +
+              "]"
+            );
+          }
+        }
+      }
+
+      // Function to generate CSS selector
+      function getCSSSelector(el) {
+        if (el.id) {
+          return `#${el.id}`;
+        }
+        const path = [];
+        while (el.nodeType === Node.ELEMENT_NODE) {
+          let selector = el.nodeName.toLowerCase();
+          if (el.className) {
+            const classes = el.className.trim().split(/\s+/).join(".");
+            selector += `.${classes}`;
+          }
+          let nth = 1;
+          let sibling = el;
+          while (sibling.previousElementSibling) {
+            sibling = sibling.previousElementSibling;
+            if (sibling.nodeName === el.nodeName) {
+              nth++;
+            }
+          }
+          selector += `:nth-of-type(${nth})`;
+          path.unshift(selector);
+          el = el.parentNode;
+        }
+        return path.join(" > ");
+      }
+
+      console.clear();
+      console.log("====================================");
+      console.log("📍 Element Selected:", element);
+      console.log("✅ Best XPath: ", getXPath(element));
+      console.log("✅ Best CSS Selector: ", getCSSSelector(element));
+      console.log("====================================");
+      console.log(
+        "🔹 Copy the XPath above and paste it into MCP's `ref` field."
+      );
+
+      document.removeEventListener("click", handler, true);
+    },
+    true
+  );
+
+  console.log("🔍 Click on the element you want to extract the locator for...");
+})();
